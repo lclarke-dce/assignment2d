@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	    <title>Assignment 2d - Tic Tac Toe Game - v5</title>
+	    <style>
+			.main-container {
+				max-width: 400px;
+				text-align: center;
+				padding-top: 40px;
+				margin: auto;
+				font-family: sans-serif;
+			}
+			.turn-heading {
+				border: 1px solid;
+			}
+			.ttt-container {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				margin: 20px -5px 0;
+			}
+			.square {
+				width: 100px;
+				height: 100px;
+				border: 1px solid;
+				margin: 5px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				font-size: 30px;
+				cursor: pointer;
+			}
+			.square:hover {
+				background-color: yellow;
+			}
+			.ttt-choice {
+				font-size: 30px;
+			}
+			.btn-link {
+				color: blue;
+			}
+			.start-btn-container {
+				margin-top: 30px;
+			}
+			.start-btn {
+				background-color: cyan;
+				font-size: 20px;
+				cursor: pointer;
+			}
+			.start-btn:hover {
+				background-color: lightblue;
+			}
+	    </style>
+		<script>
+			window.onload = () => {
+				const tttContainer = document.querySelector(".ttt-container");
+				const squares = document.getElementsByClassName("square");
+				const turnText = document.getElementById("turn-text");
+				let moves = ["-","-","-","-","-","-","-","-","-"];
+				const winConditions = [
+					// rows
+					[0, 1, 2], 
+					[3, 4, 5], 
+					[6, 7, 8],
+					// columns
+					[0, 3, 6], 
+					[1, 4, 7], 
+					[2, 5, 8], 
+					// diagonals
+					[0, 4, 8], 
+					[2, 4, 6]             
+				];
+				let currentPlayer;
+
+
+				// Randomly determine who will be first
+				const n = Math.floor(Math.random() * 2) + 1;
+				
+				if (n === 1) {
+					currentPlayer = "O";
+				} else {
+					currentPlayer = "X";
+				}
+
+				turnText.innerHTML = `${currentPlayer}'s Turn`;
+				
+
+				// Add a click event listener to each square
+				for (let i = 0; i < squares.length; i++) {
+
+				    squares[i].addEventListener("click", (e) => {
+
+				    	// If the box is empty, add X or Y 
+						if (e.target.innerHTML === '') {
+
+							if (turnText.innerHTML === "O's Turn") {
+								currentPlayer = "O";
+								turnText.innerHTML = "X's Turn";
+							} else {
+								currentPlayer = "X";
+								turnText.innerHTML = "O's Turn";
+							}
+
+							e.target.innerHTML = currentPlayer;
+
+							// Update the "moves" array with the current player
+							moves = moves.map((item, index) => {
+								if (index === i) {
+									item = currentPlayer;
+								}
+								return item;
+							});
+
+							// Check to see if there is a winner
+							let hasWinner = false;
+
+							for (let condition of winConditions) {
+								let [a, b, c] = condition;
+				
+								if (
+									moves[a] === currentPlayer && 
+									moves[b] === currentPlayer && 
+									moves[c] === currentPlayer &&
+									moves[a] !== "-" &&
+									moves[b] !== "-" &&
+									moves[c] !== "-") {
+									turnText.innerHTML = `${currentPlayer} is the winner!`;
+									tttContainer.style.pointerEvents = "none";
+									hasWinner = true;
+								}
+
+								 if (!hasWinner) {
+								 	let allSquaresFilled = false;
+
+								 	for (const square of squares) {
+								        if (square.innerHTML.length === 0) {
+								            allSquaresFilled = false;
+								            break;
+								        }
+								        allSquaresFilled = true;
+								    }
+
+								 	if (allSquaresFilled) {
+										turnText.innerHTML = "Stalemate!";
+										tttContainer.style.pointerEvents = "none";
+									}
+								}
+
+							}
+						}
+					});
+				} 
+			}
+		</script>
+	</head>
+
+	<body>
+		<div class="main-container">
+			<h1>Tic Tac Toe Game</h1>
+
+			<p>
+				<a class="btn-link" href="https://en.wikipedia.org/wiki/Tic-tac-toe" target="_blank">Tic-Tac-Toe - Wikipedia</a>
+			</p>
+
+			<div class="turn-heading">
+				<h2 id="turn-text"></h2>
+			</div>
+
+			<div class="ttt-container">
+				<script>
+					const NUM_SQUARES = 9;
+
+					for (i=0; i<NUM_SQUARES; i++) {
+						id = "sq"+i;
+						document.write( "<div class='square' id='" + id + "'></div>" );
+					}
+				</script>
+			</div>
+
+			<div class="start-btn-container">
+				<button class="start-btn" onclick="window.location.reload()">Start Game</button>
+			</div>
+		</div>
+	</body>
+</html>
